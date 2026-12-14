@@ -44,7 +44,11 @@
 		SELECT COUNT(*)
 		FROM t_student_attendance
 		WHERE lms_user_id = #{lmsUserId}
+<<<<<<< HEAD
 			AND delete_flg = #{deleteFlg}
+=======
+			AND delete_flg = #{deleteflg}
+>>>>>>> branch 'main' of https://github.com/anon-bellwood/lms-src-rp1-SuzukiAmon
 			AND training_date &lt; #{trainingDate}
 			AND status != 1
 			AND (

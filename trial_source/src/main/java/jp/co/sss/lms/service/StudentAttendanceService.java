@@ -338,6 +338,7 @@ public class StudentAttendanceService {
 	/**過去日の勤怠未入力チェック
 	 * 
 	 * @return 未入力有無
+<<<<<<< HEAD
 	 * @throws PaerseException
 	 */
 	public Boolean notEnterCheck()throws ParseException{
@@ -347,6 +348,14 @@ public class StudentAttendanceService {
 		//今日の日付を取得
 		
 		Date trainingDate = sdf.parse(sdf.format(new Date()));
+=======
+	 * @throws PaeseException
+	 */
+	public Boolean notEnterCheck()throws ParseException{
+		//今日の日付を取得
+		
+		Date trainingDate = attendanceUtil.getTrainingDate();
+>>>>>>> branch 'main' of https://github.com/anon-bellwood/lms-src-rp1-SuzukiAmon
 		
 		//過去日の勤怠未入力件数を取得
 		Integer notEnterCount = tStudentAttendanceMapper.notEnterCount(
