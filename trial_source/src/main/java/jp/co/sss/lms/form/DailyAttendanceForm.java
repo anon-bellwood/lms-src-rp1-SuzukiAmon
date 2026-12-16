@@ -1,6 +1,6 @@
 package jp.co.sss.lms.form;
 
-import lombok.Data;
+import lombok.Data; 
 
 /**
  * 日次の勤怠フォーム
