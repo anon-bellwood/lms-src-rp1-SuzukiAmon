@@ -147,7 +147,7 @@ public class AttendanceController {
 			throws ParseException {
 		
 		// シュッ退勤時間をhh:mm形式に変換
-		studentAttendanceService.formatConversion(attendanceForm);
+		//studentAttendanceService.formatConversion(attendanceForm);
 
 		// 更新
 		String message = studentAttendanceService.update(attendanceForm);
