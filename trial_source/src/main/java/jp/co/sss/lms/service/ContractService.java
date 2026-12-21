@@ -12,6 +12,7 @@ import jp.co.sss.lms.mapper.TAgreementConsentMapper;
 import jp.co.sss.lms.util.Constants;
 
 /**
+ * 
  * 契約情報サービス
  * 
  * @author 東京ITスクール
