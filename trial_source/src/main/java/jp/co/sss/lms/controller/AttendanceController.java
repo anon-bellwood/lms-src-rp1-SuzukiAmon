@@ -22,7 +22,7 @@ import jp.co.sss.lms.util.LoginUserUtil;
 /**
  * 勤怠管理コントローラ
  * 
- * @author 東京ITスクール
+ * @author 鈴木亜門
  */
 @Controller
 @RequestMapping("/attendance")
@@ -55,9 +55,11 @@ public class AttendanceController {
 		List<AttendanceManagementDto> attendanceManagementDtoList = studentAttendanceService
 				.getAttendanceManagement(loginUserDto.getCourseId(), loginUserDto.getLmsUserId());
 		model.addAttribute("attendanceManagementDtoList", attendanceManagementDtoList);
-		
+		//鈴木亜門 Task25
 		if (loginUserUtil.isStudent()) {
 			Boolean notEnter = studentAttendanceService.notEnterCheck();
+		
+		model.addAttribute("notEnter", notEnter);
 		}
 
 		return "attendance/detail";

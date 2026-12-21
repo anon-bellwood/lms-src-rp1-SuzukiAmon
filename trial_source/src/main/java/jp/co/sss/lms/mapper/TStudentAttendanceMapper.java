@@ -66,7 +66,7 @@ public interface TStudentAttendanceMapper {
 	Boolean update(TStudentAttendance tStudentAttendance);
 	
 	/**
-	 * 
+	 * @author 鈴木亜門 Task25
 	 * @param lmsUserId
 	 * @param deleteFlg
 	 * @param trainingDate

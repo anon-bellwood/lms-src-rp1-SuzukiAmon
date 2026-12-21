@@ -334,9 +334,9 @@ public class StudentAttendanceService {
 		// 完了メッセージ
 		return messageUtil.getMessage(Constants.PROP_KEY_ATTENDANCE_UPDATE_NOTICE);
 	}
-	
 	/**過去日の勤怠未入力チェック
 	 * 
+	 * @author 鈴木亜門 Task25
 	 * @return 未入力有無
 	 * @throws PaerseException
 	 */
@@ -352,6 +352,7 @@ public class StudentAttendanceService {
 				loginUserDto.getLmsUserId(),
 				Constants.DB_FLG_FALSE,
 				trainingDate);
+		
 		
 		//未入力件数が0件より大きい場合はtrueを返す
 		return notEnterCount > 0;
