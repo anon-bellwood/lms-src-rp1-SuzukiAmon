@@ -148,9 +148,24 @@ public class AttendanceController {
 	public String complete(AttendanceForm attendanceForm, Model model, BindingResult result)
 			throws ParseException {
 		
-		//出退勤時間をhh:mm形式に変換
-		studentAttendanceService.formatConversion(attendanceForm);
+		// Task.26 出退勤時間の形式変換
+		if (!result.hasErrors()) {
 
+		    studentAttendanceService.formatConversion(attendanceForm);
+
+		    // Task.27 入力チェック
+		    studentAttendanceService.updateInputCheck(attendanceForm, result);
+		}
+
+		// 入力エラーがある場合
+		if (result.hasErrors()) {
+
+		    attendanceForm.setBlankTimes(attendanceUtil.setBlankTime());
+		    attendanceForm.setHourMap(attendanceUtil.getHourMap());
+		    attendanceForm.setMinuteMap(attendanceUtil.getMinuteMap());
+
+		    return "attendance/update";
+		}
 		// 更新
 		String message = studentAttendanceService.update(attendanceForm);
 		model.addAttribute("message", message);

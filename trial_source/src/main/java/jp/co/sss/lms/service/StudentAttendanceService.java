@@ -9,6 +9,8 @@ import java.util.List;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.FieldError;
 
 import jp.co.sss.lms.dto.AttendanceManagementDto;
 import jp.co.sss.lms.dto.LoginUserDto;
@@ -403,7 +405,141 @@ public class StudentAttendanceService {
 	        }
 	    }
 	}
+	
+	/**
+	 * 勤怠入力チェック
+	 *
+	 * @param attendanceForm 勤怠フォーム
+	 * @param result 入力チェック結果
+	 */
+	public void updateInputCheck(
+	        AttendanceForm attendanceForm, BindingResult result) {
 
+	    for (int i = 0; i < attendanceForm.getAttendanceList().size(); i++) {
+
+	        DailyAttendanceForm form =
+	                attendanceForm.getAttendanceList().get(i);
+
+	        String field = "attendanceList[" + i + "].";
+
+	        Integer startHour = form.getTrainingStartTimeHour();
+	        Integer startMinute = form.getTrainingStartTimeMinute();
+
+	        Integer endHour = form.getTrainingEndTimeHour();
+	        Integer endMinute = form.getTrainingEndTimeMinute();
+
+	        boolean startEntered =
+	                startHour != null && startMinute != null;
+
+	        boolean endEntered =
+	                endHour != null && endMinute != null;
+
+	        boolean startEmpty =
+	                startHour == null && startMinute == null;
+
+	        boolean endEmpty =
+	                endHour == null && endMinute == null;
+
+	        boolean blankEntered =
+	                form.getBlankTime() != null && form.getBlankTime() > 0;
+
+	        // ① 備考の文字数チェック
+	        if (form.getNote() != null
+	                && form.getNote().length() > 100) {
+
+	            addInputError(result, field + "note",
+	                    "maxlength", "備考", "100");
+	        }
+
+	        // ② 出勤時間の片側未入力チェック
+	        if ((startHour == null) != (startMinute == null)) {
+
+	            addInputError(result, field + "trainingStartTimeHour",
+	                    "input.invalid", "出勤時間");
+	        }
+
+	        // ③ 退勤時間の片側未入力チェック
+	        if ((endHour == null) != (endMinute == null)) {
+
+	            addInputError(result, field + "trainingEndTimeHour",
+	                    "input.invalid", "退勤時間");
+	        }
+
+	        // ④ 出勤なし・退勤ありチェック
+	        if (startEmpty && endEntered) {
+
+	            addInputError(result, field + "trainingStartTimeHour",
+	                    "attendance.punchInEmpty");
+	        }
+
+	        // ⑤ 出退勤時間の範囲チェック
+	        if (startEntered && endEntered) {
+
+	            TrainingTime startTime =
+	                    new TrainingTime(form.getTrainingStartTime());
+
+	            TrainingTime endTime =
+	                    new TrainingTime(form.getTrainingEndTime());
+
+	            if (startTime.compareTo(endTime) > 0) {
+
+	                addInputError(result, field + "trainingEndTimeHour",
+	                        "attendance.trainingTimeRange",
+	                        String.valueOf(i));
+
+	            } else if (blankEntered) {
+
+	                // ⑦ 中抜け時間が勤務時間を超えていないか
+	                TrainingTime workTime =
+	                        attendanceUtil.calcJukoTime(startTime, endTime);
+
+	                TrainingTime blankTime =
+	                        attendanceUtil.calcBlankTime(form.getBlankTime());
+
+	                if (blankTime.compareTo(workTime) > 0) {
+
+	                    addInputError(result, field + "blankTime",
+	                            "attendance.blankTimeError");
+	                }
+	            }
+	        }
+
+	        // ⑥ 出退勤なし・中抜け時間ありチェック
+	        if (startEmpty && endEmpty && blankEntered) {
+
+	            addInputError(result, field + "trainingStartTimeHour",
+	                    "input.invalid", "出勤時間");
+
+	            addInputError(result, field + "trainingEndTimeHour",
+	                    "input.invalid", "退勤時間");
+	        }
+	    }
+	}
+	/**
+	 * 入力エラーメッセージを登録
+	 *
+	 * @param result 入力チェック結果
+	 * @param field 対象フィールド
+	 * @param messageKey メッセージID
+	 * @param args メッセージパラメータ
+	 */
+	private void addInputError(
+	        BindingResult result,
+	        String field,
+	        String messageKey,
+	        String... args) {
+
+	    String message;
+
+	    if (args.length == 0) {
+	        message = messageUtil.getMessage(messageKey);
+	    } else {
+	        message = messageUtil.getMessage(messageKey, args);
+	    }
+
+	    result.addError(new FieldError(
+	            result.getObjectName(), field, message));
+	}
 
 
 }

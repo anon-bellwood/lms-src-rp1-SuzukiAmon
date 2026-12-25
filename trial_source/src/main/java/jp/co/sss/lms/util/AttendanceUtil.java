@@ -189,5 +189,27 @@ public class AttendanceUtil {
 
 	    return Integer.parseInt(time.substring(3, 5));
 	}
+	
+	/**
+	 * 受講時間数を算出
+	 *
+	 * @param startTime 出勤時間
+	 * @param endTime 退勤時間
+	 * @return 受講時間
+	 */
+	public TrainingTime calcJukoTime(
+	        TrainingTime startTime, TrainingTime endTime) {
+
+	    int start = getHour(startTime.getFormattedString()) * 60
+	            + getMinute(startTime.getFormattedString());
+
+	    int end = getHour(endTime.getFormattedString()) * 60
+	            + getMinute(endTime.getFormattedString());
+
+	    int total = end - start;
+
+	    return new TrainingTime(
+	            String.format("%02d:%02d", total / 60, total % 60));
+	}
 
 }
