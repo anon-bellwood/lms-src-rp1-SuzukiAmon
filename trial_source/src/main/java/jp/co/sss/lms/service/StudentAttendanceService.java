@@ -220,6 +220,8 @@ public class StudentAttendanceService {
 		attendanceForm.setUserName(loginUserDto.getUserName());
 		attendanceForm.setLeaveFlg(loginUserDto.getLeaveFlg());
 		attendanceForm.setBlankTimes(attendanceUtil.setBlankTime());
+		attendanceForm.setHourMap(attendanceUtil.getHourMap());
+		attendanceForm.setMinuteMap(attendanceUtil.getMinuteMap());
 
 		// 途中退校している場合のみ設定
 		if (loginUserDto.getLeaveDate() != null) {
@@ -238,7 +240,17 @@ public class StudentAttendanceService {
 					.setTrainingDate(dateUtil.toString(attendanceManagementDto.getTrainingDate()));
 			dailyAttendanceForm
 					.setTrainingStartTime(attendanceManagementDto.getTrainingStartTime());
+			dailyAttendanceForm.setTrainingStartTimeHour(
+				    attendanceUtil.getHour(attendanceManagementDto.getTrainingStartTime()));
+
+				dailyAttendanceForm.setTrainingStartTimeMinute(
+				    attendanceUtil.getMinute(attendanceManagementDto.getTrainingStartTime()));
 			dailyAttendanceForm.setTrainingEndTime(attendanceManagementDto.getTrainingEndTime());
+			dailyAttendanceForm.setTrainingEndTimeHour(
+				    attendanceUtil.getHour(attendanceManagementDto.getTrainingEndTime()));
+
+				dailyAttendanceForm.setTrainingEndTimeMinute(
+				    attendanceUtil.getMinute(attendanceManagementDto.getTrainingEndTime()));
 			if (attendanceManagementDto.getBlankTime() != null) {
 				dailyAttendanceForm.setBlankTime(attendanceManagementDto.getBlankTime());
 				dailyAttendanceForm.setBlankTimeValue(String.valueOf(
@@ -358,5 +370,40 @@ public class StudentAttendanceService {
 		return notEnterCount > 0;
 	
 	}
+	
+	/**
+	 * 出退勤時間の形式変換
+	 *
+	 * @param attendanceForm 勤怠フォーム
+	 */
+	public void formatConversion(AttendanceForm attendanceForm) {
+
+	    for (DailyAttendanceForm form : attendanceForm.getAttendanceList()) {
+
+	        if (form.getTrainingStartTimeHour() != null
+	                && form.getTrainingStartTimeMinute() != null) {
+
+	            form.setTrainingStartTime(String.format(
+	                "%02d:%02d",
+	                form.getTrainingStartTimeHour(),
+	                form.getTrainingStartTimeMinute()));
+	        } else {
+	            form.setTrainingStartTime("");
+	        }
+
+	        if (form.getTrainingEndTimeHour() != null
+	                && form.getTrainingEndTimeMinute() != null) {
+
+	            form.setTrainingEndTime(String.format(
+	                "%02d:%02d",
+	                form.getTrainingEndTimeHour(),
+	                form.getTrainingEndTimeMinute()));
+	        } else {
+	            form.setTrainingEndTime("");
+	        }
+	    }
+	}
+
+
 
 }

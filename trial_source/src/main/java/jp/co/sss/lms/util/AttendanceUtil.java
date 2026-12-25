@@ -146,5 +146,48 @@ public class AttendanceUtil {
 		}
 		return false;
 	}
+	/** 時間プルダウンマップ取得 */
+	public LinkedHashMap<Integer, String> getHourMap() {
+	    LinkedHashMap<Integer, String> hourMap = new LinkedHashMap<>();
+
+	    hourMap.put(null, "");
+
+	    for (int i = 0; i < 24; i++) {
+	        hourMap.put(i, String.format("%02d", i));
+	    }
+
+	    return hourMap;
+	}
+
+	/** 分プルダウンマップ取得 */
+	public LinkedHashMap<Integer, String> getMinuteMap() {
+	    LinkedHashMap<Integer, String> minuteMap = new LinkedHashMap<>();
+
+	    minuteMap.put(null, "");
+
+	    for (int i = 0; i < 60; i++) {
+	        minuteMap.put(i, String.format("%02d", i));
+	    }
+
+	    return minuteMap;
+	}
+
+	/** 時刻から時を取得 */
+	public Integer getHour(String time) {
+	    if (time == null || time.isEmpty()) {
+	        return null;
+	    }
+
+	    return Integer.parseInt(time.substring(0, 2));
+	}
+
+	/** 時刻から分を取得 */
+	public Integer getMinute(String time) {
+	    if (time == null || time.isEmpty()) {
+	        return null;
+	    }
+
+	    return Integer.parseInt(time.substring(3, 5));
+	}
 
 }
